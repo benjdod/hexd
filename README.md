@@ -25,6 +25,11 @@
 
 Hexd is a debugging library that allows you to easily write hexdumps. It aims to be lightweight, easily within reach, and usable by default.
 
+ - Zero dependencies
+ - "At your fingertips" with with [blanket conversion traits](https://docs.rs/hxd/latest/hxd/trait.AsHexd.html) and a [fluent API](https://docs.rs/hxd/latest/hxd/options/trait.HexdOptionsBuilder.html)
+ - Hexdumps can be printed or collected to arbitrary types.
+ - Customizable [sources](https://docs.rs/hxd/latest/hxd/reader/trait.ReadBytes.html) and [sinks](https://docs.rs/hxd/latest/hxd/writer/trait.WriteHexdump.html)
+
 ```rust
 use hxd::AsHexd;
 let s = "A convenient, configurable, and dependency-free hexdump library for Rust.";
@@ -38,14 +43,6 @@ s.hexd().dump();
 00000030: 6865 7864 756D 7020 6C69 6272 6172 7920 |hexdump library |
 00000040: 666F 7220 5275 7374 2E                  |for Rust.       |
 ```
-
-## Features
-
- - Hexd tries to be "at your fingerprints" by exposing [blanket conversion traits](https://docs.rs/hxd/latest/hxd/trait.AsHexd.html) and an intuitive [builder-based options API](https://docs.rs/hxd/latest/hxd/options/trait.HexdOptionsBuilder.html).
- - This crate aims to be as lightweight as possible and does not introduce any unwanted dependencies into your project.
- - The implementation is designed with memory usage in mind and takes care not to make large internal allocations.
- - Hexdumps can be printed or collected to arbitrary types.
- - Traits are provided for [reading from custom sources](https://docs.rs/hxd/latest/hxd/reader/trait.ReadBytes.html) and [writing to custom sinks](https://docs.rs/hxd/latest/hxd/writer/trait.WriteHexdump.html).
 
 ## Examples
 
